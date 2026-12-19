@@ -715,6 +715,14 @@
       object-fit: cover;
       object-position: center;
     }
+    /* Side-by-side UI reading cards with slightly different source aspect
+       ratios: keep both frames the exact same height without cropping edges,
+       matched to the cards' paper tone (#F9F5EC). */
+    .card-pair .fig img {
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      background-color: #F9F5EC;
+    }
 
     .fig figcaption {
       font-size: 13px;
@@ -1664,10 +1672,16 @@
             <figcaption><span class="cap-label">Interactive note &middot; Taiwanese tones</span>The eight tone cards with pitch curves and an expanded field note showing everyday examples.</figcaption>
           </figure>
 
-          <figure class="fig mt-12 max-w-lg mx-auto">
-            <img src="mackay-card-clinic.jpg" alt="The Hobe Clinic bilingual reading card showing the historic wooden doors with a Push the doors open prompt and an Open AR button below." loading="lazy">
-            <figcaption><span class="cap-label">Interactive door &middot; Hobe Clinic</span>The Hobe MacKay Clinic reading card with tap-to-open doors and an Open AR button at the bottom.</figcaption>
-          </figure>
+          <div class="photo-grid card-pair grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12">
+            <figure class="fig">
+              <img src="mackay-card-clinic.jpg" alt="The Hobe Clinic bilingual reading card showing the historic wooden doors with a Push the doors open prompt." loading="lazy">
+              <figcaption><span class="cap-label">Before &middot; 1873 clinic</span>The closed Hobe MacKay Clinic doors prompting readers to tap and open.</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="mackay-card-clinic-after.jpg" alt="The Hobe Clinic reading card after opening the doors, revealing modern Tamsui MacKay Memorial Hospital and an Open AR button." loading="lazy">
+              <figcaption><span class="cap-label">After &middot; Today</span>Opening the doors reveals modern Tamsui MacKay Memorial Hospital, with a button to launch AR below.</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
