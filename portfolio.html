@@ -1243,6 +1243,161 @@
       .btn { padding: 12px 14px; letter-spacing: 0.1em; gap: 9px; }
     }
 
+
+    /* ============================================================
+       TWO PROJECTS — hero switcher, panels, next-case-study link
+       ============================================================ */
+
+    /* ---- Hero switcher: top edge of the hero, plain type, white rule.
+       White, not --accent: the pink stays with the header nav, and on the
+       golden Tamsui sunset it would clash. ---- */
+    .hero-switch {
+      position: absolute;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: max-content;
+      max-width: calc(100% - 3rem);
+    }
+    .hero-switch__btn {
+      position: relative;
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(246, 245, 242, 0.56);
+      background: none;
+      border: 0;
+      padding: 4px 0 7px;
+      transition: color 0.3s ease;
+    }
+    .hero-switch__btn::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0.2em; bottom: 0;   /* 0.2em: the trailing letter-space */
+      height: 1px;
+      background-color: #FFFFFF;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-switch__btn:hover { color: rgba(255, 255, 255, 0.88); }
+    .hero-switch__btn.is-active { color: #FFFFFF; }
+    .hero-switch__btn.is-active::after { transform: scaleX(1); }
+    .hero-switch__div {
+      display: block;
+      width: 1px;
+      height: 12px;
+      background: rgba(246, 245, 242, 0.3);
+    }
+    /* Phone: the two labels do not fit on one line at 0.2em tracking, so
+       they stack, and the hero copy is pushed down to clear them. */
+    @media (max-width: 767px) {
+      .hero-switch { top: 26px; }
+      .vr-hero__inner { padding-top: 7.5rem; }
+    }
+    @media (max-width: 560px) {
+      .hero-switch { flex-direction: column; gap: 6px; }
+      .hero-switch__div { display: none; }
+    }
+
+    .anim-ready .hero-switch {
+      opacity: 0;
+      transition: opacity 0.7s ease 0.05s;
+    }
+    .anim-ready #page-body.is-revealed .hero-switch { opacity: 1; }
+
+    /* ---- Two photo layers and two veils, cross-faded ----
+       The original .vr-hero__photo / .vr-hero__veil stay exactly as they were
+       and belong to Wangye; MacKay gets its own layer of each above them. */
+    .vr-hero__photo,
+    .vr-hero__veil { transition: opacity 0.7s ease; }
+    .vr-hero__photo--mackay {
+      background-image: url("mackay-hero.jpg");
+      background-position: center 45%;
+      opacity: 0;
+    }
+    .vr-hero__veil--mackay {
+      background:
+        linear-gradient(180deg, rgba(8,6,4,0.62) 0%, rgba(8,6,4,0.48) 46%, rgba(8,6,4,0.88) 100%),
+        rgba(8, 6, 4, 0.28);
+      opacity: 0;
+    }
+    .vr-hero[data-active="mackay"] .vr-hero__photo--mackay,
+    .vr-hero[data-active="mackay"] .vr-hero__veil--mackay { opacity: 1; }
+    .vr-hero[data-active="mackay"] .vr-hero__veil:not(.vr-hero__veil--mackay) { opacity: 0; }
+
+    /* ---- Hero copy cross-fade ---- */
+    .hero-copy { transition: opacity 0.28s ease; }
+    .hero-copy.is-out { opacity: 0; }
+    .hero-copy.is-entering { animation: heroCopyIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes heroCopyIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .project-panel[hidden] { display: none !important; }
+
+    /* ---- Next / previous case study ---- */
+    .proj-next__inner {
+      border-top: 1px solid var(--line);
+      padding: 4rem 0;
+      transition: border-color 0.45s ease;
+    }
+    @media (min-width: 768px) { .proj-next__inner { padding: 5rem 0; } }
+    .proj-next__label {
+      display: block;
+      font-family: var(--sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .proj-next__btn {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4em;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      font-family: var(--display);
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      transition: color 0.3s ease;
+    }
+    @media (min-width: 768px) { .proj-next__btn { font-size: 42px; } }
+    .proj-next__title {
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.3s ease;
+    }
+    .proj-next__btn .arrow {
+      display: inline-block;
+      font-weight: 300;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .proj-next__btn:hover { color: var(--nav-hover); }
+    .proj-next__btn:hover .proj-next__title { border-color: var(--accent); }
+    .proj-next__btn:hover .arrow { transform: translateX(6px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-ready .hero-switch { opacity: 1 !important; }
+      .hero-copy.is-entering { animation: none !important; }
+    }
+
   </style>
 </head>
 <body class="antialiased">
@@ -1331,21 +1486,48 @@
 <div id="page-body">
 
   <!-- ============ HERO ============ -->
-  <section class="vr-hero">
+  <section class="vr-hero" data-active="mackay">
+    <!-- Set before first paint, so #wangye never flashes the MacKay photo. -->
+    <script>if (location.hash === "#wangye") document.currentScript.parentNode.setAttribute("data-active", "wangye");</script>
     <div class="vr-hero__photo" aria-hidden="true"></div>
     <div class="vr-hero__veil" aria-hidden="true"></div>
+    <div class="vr-hero__photo vr-hero__photo--mackay" aria-hidden="true"></div>
+    <div class="vr-hero__veil vr-hero__veil--mackay" aria-hidden="true"></div>
+
+    <!-- Project switcher, anchored to the top edge of the hero. -->
+    <div class="hero-switch" role="group" aria-label="Choose a project">
+      <button type="button" class="hero-switch__btn js-proj-tab" data-project-target="mackay">01 &middot; Magical MacKay AR</button>
+      <span class="hero-switch__div" aria-hidden="true"></span>
+      <button type="button" class="hero-switch__btn js-proj-tab" data-project-target="wangye">02 &middot; Kaohsiung Wangye VR</button>
+    </div>
 
     <div class="vr-hero__inner">
-      <p class="hero-tag">Spatial Computing &amp; Interaction Architecture</p>
+      <!-- MacKay hero copy -->
+      <div class="hero-copy" data-project="mackay">
+        <p class="hero-tag">WebAR &amp; Bilingual Storytelling</p>
 
-      <h1 class="hero-title font-display font-normal text-[44px] sm:text-[56px] md:text-[78px] tracking-[-0.01em]">Kaohsiung Wangye Faith Journey</h1>
+        <h1 class="hero-title font-display font-normal text-[44px] sm:text-[56px] md:text-[78px] tracking-[-0.01em]">Magical MacKay AR</h1>
 
-      <div class="hero-line" aria-hidden="true"></div>
+        <div class="hero-line" aria-hidden="true"></div>
 
-      <p class="hero-sub">
-        Designing an observation-based WebXR environment for intangible maritime heritage:
-        balancing spatial immersion with ritual ethics.
-      </p>
+        <p class="hero-sub">
+          Turning a picture book about Dr. George Leslie MacKay&rsquo;s 1872 arrival in Tamsui into a browser-based AR story for students and everyday readers.
+        </p>
+      </div>
+
+      <!-- Wangye hero copy (original, unchanged) -->
+      <div class="hero-copy" data-project="wangye" hidden>
+        <p class="hero-tag">Spatial Computing &amp; Interaction Architecture</p>
+
+        <h1 class="hero-title font-display font-normal text-[44px] sm:text-[56px] md:text-[78px] tracking-[-0.01em]">Kaohsiung Wangye Faith Journey</h1>
+
+        <div class="hero-line" aria-hidden="true"></div>
+
+        <p class="hero-sub">
+          Designing an observation-based WebXR environment for intangible maritime heritage:
+          balancing spatial immersion with ritual ethics.
+        </p>
+      </div>
     </div>
 
     <!-- A button, not an anchor: an in-page hash would be caught by the veil
@@ -1378,6 +1560,56 @@
         <h2 class="sec-hero__title font-display font-normal text-[56px] md:text-[78px] tracking-[-0.01em]">Portfolio</h2>
       </div>
     </section>
+
+    <!-- ================= PROJECT 01 · MAGICAL MACKAY AR ================= -->
+    <div class="project-panel" data-project="mackay" id="project-mackay">
+
+    <!-- ---- Project metadata ---- -->
+    <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-20">
+      <div class="meta-grid">
+        <div class="meta-cell">
+          <p class="meta-label">Role</p>
+          <p class="meta-value">Solo Designer &amp; Developer (LX Design, UI/UX, WebAR)</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Context</p>
+          <p class="meta-value">Independent Project, 2026&nbsp;&middot; Adapted from a Dr. MacKay picture book</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Format</p>
+          <p class="meta-value">Browser-based WebAR&nbsp;&middot; Traditional Chinese &amp; English&nbsp;&middot; Mobile, Tablet &amp; Desktop</p>
+        </div>
+        <div class="meta-cell">
+          <p class="meta-label">Stack &amp; Architecture</p>
+          <p class="meta-value">Three.js (WebGL)&nbsp;&middot; MediaPipe Hand &amp; Face Tracking&nbsp;&middot; model-viewer&nbsp;&middot; HTML5 Canvas</p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <a href="https://liyngkooi.github.io/mackay-tamsui/"
+           target="_blank" rel="noopener noreferrer"
+           class="btn btn--solid action-link">
+          Launch Live WebAR Experience
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- STEP 2: MACKAY CASE STUDY SECTIONS 01-04 INSERT HERE -->
+
+    <div class="proj-next max-w-6xl mx-auto px-6 md:px-12">
+      <div class="proj-next__inner">
+        <span class="proj-next__label">Next Case Study &middot; 02 / VR</span>
+        <button type="button" class="proj-next__btn action-link" data-project-target="wangye" data-scroll-top>
+          <span class="proj-next__title">Kaohsiung Wangye Faith Journey</span><span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    </div><!-- /project-panel mackay -->
+
+    <!-- ================= PROJECT 02 · KAOHSIUNG WANGYE FAITH JOURNEY ================= -->
+    <div class="project-panel" data-project="wangye" id="project-wangye" hidden>
 
     <!-- ---- Project metadata ---- -->
     <section class="case-sect reveal max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-20">
@@ -1670,6 +1902,17 @@
       </div>
     </section>
 
+    <div class="proj-next max-w-6xl mx-auto px-6 md:px-12">
+      <div class="proj-next__inner">
+        <span class="proj-next__label">Previous Case Study &middot; 01 / AR</span>
+        <button type="button" class="proj-next__btn action-link" data-project-target="mackay" data-scroll-top>
+          <span class="proj-next__title">Magical MacKay AR</span><span class="arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+
+    </div><!-- /project-panel wangye -->
+
   </main>
 
 <!-- ============ FOOTER / CONTACT ============ -->
@@ -1811,11 +2054,12 @@
      A case study is long; revealing it all at load would waste the gesture.
      Falls back to showing everything if IntersectionObserver is missing. */
   const blocks = document.querySelectorAll(".reveal, .sec-hero");
+  let io = null;
 
   if (reduced || !("IntersectionObserver" in window)) {
     blocks.forEach(b => b.classList.add("in-view"));
   } else {
-    const io = new IntersectionObserver((entries) => {
+    io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add("in-view");
@@ -1826,6 +2070,99 @@
 
     blocks.forEach(b => io.observe(b));
   }
+
+  /* ---------- 4b. Project switcher (#mackay / #wangye) ----------
+     The hero photo and veil cross-fade on [data-active]; the copy fades out,
+     swaps, and fades in; the case-study panels toggle with [hidden]. The
+     scroll cue is shared and is not touched. */
+  const PROJECTS   = ["mackay", "wangye"];
+  const hero       = document.querySelector(".vr-hero");
+  const heroCopies = document.querySelectorAll(".hero-copy");
+  const panels     = document.querySelectorAll(".project-panel");
+  const projTabs   = document.querySelectorAll(".js-proj-tab");
+  let currentProject = null;
+  let copyTimer = 0;
+
+  function projectFromHash() {
+    return location.hash === "#wangye" ? "wangye" : "mackay";
+  }
+
+  /* A panel that was [hidden] never intersected, so its blocks are still at
+     opacity 0: show what is on screen now, leave the rest to the observer. */
+  function revealPanel(panel) {
+    const items = panel.querySelectorAll(".reveal");
+    if (!io) { items.forEach(el => el.classList.add("in-view")); return; }
+    requestAnimationFrame(() => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      items.forEach(el => {
+        if (el.classList.contains("in-view")) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) el.classList.add("in-view");
+        else io.observe(el);
+      });
+    });
+  }
+
+  function showProject(id, opts) {
+    opts = opts || {};
+    if (PROJECTS.indexOf(id) === -1) id = "mackay";
+    const first = currentProject === null;
+
+    if (id !== currentProject) {
+      currentProject = id;
+      if (hero) hero.setAttribute("data-active", id);
+
+      const swapCopy = () => {
+        heroCopies.forEach(c => {
+          const on = c.getAttribute("data-project") === id;
+          c.classList.remove("is-out", "is-entering");
+          c.hidden = !on;
+          if (on && !first && !reduced) { void c.offsetWidth; c.classList.add("is-entering"); }
+        });
+      };
+      clearTimeout(copyTimer);
+      if (first || reduced) {
+        swapCopy();
+      } else {
+        heroCopies.forEach(c => { if (!c.hidden) c.classList.add("is-out"); });
+        copyTimer = setTimeout(swapCopy, 280);
+      }
+
+      panels.forEach(p => { p.hidden = p.getAttribute("data-project") !== id; });
+
+      projTabs.forEach(b => {
+        const on = b.getAttribute("data-project-target") === id;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+
+      const panel = document.querySelector('.project-panel[data-project="' + id + '"]');
+      if (panel) revealPanel(panel);
+
+      if (!first) {
+        try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// */ }
+      }
+    }
+
+    if (opts.scrollTop) {
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    }
+  }
+
+  document.querySelectorAll("[data-project-target]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      showProject(btn.getAttribute("data-project-target"),
+                  { scrollTop: btn.hasAttribute("data-scroll-top") });
+      btn.blur();
+      if (cursor && btn.hasAttribute("data-scroll-top")) cursor.classList.remove("is-hot");
+    });
+  });
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#mackay" || location.hash === "#wangye") showProject(projectFromHash());
+  });
+
+  showProject(projectFromHash());
 
   /* ---------- 5. Scroll cue ---------- */
   const cue = document.getElementById("scroll-cue");
