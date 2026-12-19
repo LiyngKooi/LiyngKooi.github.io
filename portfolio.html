@@ -26,6 +26,7 @@
             ? 'dark' : 'light';
     }
     d.setAttribute('data-theme', t);
+    try { sessionStorage.setItem('site-entered', '1'); } catch (e) {}
   })();
   </script>
 
@@ -1419,7 +1420,7 @@
   <div class="max-w-7xl mx-auto px-8 md:px-12 h-20 flex items-center justify-between">
 
     <!-- On a sub-page the wordmark becomes the way home, so here it IS a link. -->
-    <a href="index.html" class="name font-sans font-extrabold text-[22px] md:text-[26px] tracking-[-0.005em] uppercase select-none">Li Yng Kooi</a>
+    <a href="index.html" data-nav class="name font-sans font-extrabold text-[22px] md:text-[26px] tracking-[-0.005em] uppercase select-none">Li Yng Kooi</a>
 
     <div class="flex items-center gap-6">
       <nav class="nav-desktop hidden md:flex items-center space-x-8">

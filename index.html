@@ -62,9 +62,12 @@
        from Portfolio, then vanishes. Deciding it HERE, in the blocking head
        script, means the overlay is never painted at all.
        This reads the key; it is still the main script that writes it. */
+    var skipIntro = !!location.hash;
     try {
-      if (sessionStorage.getItem('site-entered') === '1') d.classList.add('no-intro');
+      if (sessionStorage.getItem('site-entered') === '1') skipIntro = true;
+      if (skipIntro) sessionStorage.setItem('site-entered', '1');
     } catch (e) {}
+    if (skipIntro) d.classList.add('no-intro');
   })();
   </script>
 
@@ -2336,8 +2339,8 @@
     }
 
     if (landedOnCv) {
-      // Deep link: play once the loader has gone, not behind it.
-      setTimeout(playCvOnce, reduced ? 0 : 1500);
+      // Hash arrivals skip the intro loader, so reveal the CV letterhead right away.
+      requestAnimationFrame(() => requestAnimationFrame(playCvOnce));
     } else if ("IntersectionObserver" in window) {
       const cvObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -2500,12 +2503,16 @@
      on folder-style URLs, trailing slashes and non-ASCII directory names —
      and when it broke, the click fell through to a FULL PAGE RELOAD, which
      is why the title appeared already-finished instead of animating. */
+  function normPath(p) {
+    return p.replace(/\/index\.html$/i, "/");
+  }
+
   function samePageHash(link) {
     let url;
     try { url = new URL(link.href, location.href); } catch (e) { return null; }
     if (!url.hash) return null;
     if (url.origin !== location.origin) return null;
-    if (url.pathname !== location.pathname) return null;
+    if (normPath(url.pathname) !== normPath(location.pathname)) return null;
     return document.querySelector(url.hash) ? url.hash : null;
   }
 
