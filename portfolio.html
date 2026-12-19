@@ -11,6 +11,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="tab-icon-16.png">
   <link rel="icon" type="image/svg+xml" href="tab-icon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="tab-icon-180.png">
+  <link rel="preload" as="image" href="mackay-hero.jpg" fetchpriority="high">
 
   <!-- Same blocking theme resolver, and the SAME localStorage key, so the
        ivory/dark choice carries across all three pages without a flash. -->
@@ -1333,6 +1334,7 @@
     }
     .vr-hero[data-active="mackay"] .vr-hero__photo--mackay,
     .vr-hero[data-active="mackay"] .vr-hero__veil--mackay { opacity: 1; }
+    .vr-hero[data-active="mackay"] .vr-hero__photo:not(.vr-hero__photo--mackay),
     .vr-hero[data-active="mackay"] .vr-hero__veil:not(.vr-hero__veil--mackay) { opacity: 0; }
 
     /* ---- Hero copy cross-fade ---- */
