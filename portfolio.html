@@ -1377,7 +1377,7 @@
     .proj-next__btn {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       background: none;
       border: 0;
       padding: 0;
@@ -1390,7 +1390,7 @@
       color: var(--fg);
       transition: color 0.3s ease;
     }
-    @media (min-width: 768px) { .proj-next__btn { font-size: 34px; } }
+    @media (min-width: 768px) { .proj-next__btn { font-size: 34px; gap: 20px; } }
     .proj-next__title {
       border-bottom: 1px solid transparent;
       padding-bottom: 2px;
@@ -1399,12 +1399,17 @@
     .proj-next__btn .arrow {
       display: block;
       flex-shrink: 0;
-      transform: translateY(1px);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 34px;
+      height: auto;
+      color: var(--muted);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
     }
+    @media (min-width: 768px) { .proj-next__btn .arrow { width: 42px; } }
     .proj-next__btn:hover { color: var(--nav-hover); }
     .proj-next__btn:hover .proj-next__title { border-color: var(--accent); }
-    .proj-next__btn:hover .arrow { transform: translate(6px, 1px); }
+    .proj-next__btn:hover .arrow { color: var(--fg); transform: translate3d(8px, 0, 0); }
+    .proj-next__btn--prev:hover .arrow { transform: translate3d(-8px, 0, 0); }
 
     @media (prefers-reduced-motion: reduce) {
       .anim-ready .hero-switch { opacity: 1 !important; }
@@ -1778,7 +1783,7 @@
       <div class="proj-next__inner">
         <span class="proj-next__label">Next Case Study &middot; 02 / VR</span>
         <button type="button" class="proj-next__btn action-link" data-project-target="wangye" data-scroll-top>
-          <span class="proj-next__title">Kaohsiung Wangye Faith Journey</span><svg class="arrow" viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.75 6H26.5M21.5 1.25L26.75 6L21.5 10.75"/></svg>
+          <span class="proj-next__title">Kaohsiung Wangye Faith Journey</span><svg class="arrow" viewBox="0 0 42 12" width="42" height="12" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M0 6H40.5M35.5 1.25L40.5 6L35.5 10.75"/></svg>
         </button>
       </div>
     </div>
@@ -2081,9 +2086,9 @@
 
     <div class="proj-next max-w-6xl mx-auto px-6 md:px-12">
       <div class="proj-next__inner">
-        <span class="proj-next__label">Next Case Study &middot; 01 / AR</span>
-        <button type="button" class="proj-next__btn action-link" data-project-target="mackay" data-scroll-top>
-          <span class="proj-next__title">Magical MacKay AR</span><svg class="arrow" viewBox="0 0 28 12" width="28" height="12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0.75 6H26.5M21.5 1.25L26.75 6L21.5 10.75"/></svg>
+        <span class="proj-next__label">Previous Case Study &middot; 01 / AR</span>
+        <button type="button" class="proj-next__btn proj-next__btn--prev action-link" data-project-target="mackay" data-scroll-top>
+          <svg class="arrow" viewBox="0 0 42 12" width="42" height="12" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true"><path d="M42 6H1.5M6.5 1.25L1.5 6L6.5 10.75"/></svg><span class="proj-next__title">Magical MacKay AR</span>
         </button>
       </div>
     </div>
